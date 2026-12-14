@@ -1,81 +1,41 @@
 # Hyung Gyun Kim
 
-**Backend Engineer / AI Developer Tooling / Automation**
+[한국어](README.md) | [Work history](https://kimhg1995.github.io/work-history/) | [About me](https://work-history-4gn.pages.dev/profile) | [Project notes](https://github.com/KimHG1995/work-history)
 
-[한국어](README.md)
+I’m a backend engineer working primarily with TypeScript and NestJS. After working on a job marketplace and education services, I now build and run an education platform for public institutions.
 
-I build backend systems primarily with TypeScript and NestJS.
+When I design a feature, I look at where users get stuck and what the operations team will need to do repeatedly after launch. I choose technologies based on the scale of the service, operating costs, and what the team can maintain over time.
 
-My AI work is focused on **integrating existing coding-agent tools into real development workflows and measuring whether they actually help.**
+## Building and running services
 
-## Selected Projects
+At a job marketplace with about 300,000 monthly active users and a peak of one million, I built the internal admin system and led the internal tools team. The operations team and I reviewed recurring requests for data changes. I built features that let them manage settlement records and user details without asking a developer for each update.
 
-| Project | What it solves |
+The education platform I work on today has at least 1.5 million users, excluding dormant accounts. When people cancelled and rebooked a course, we sent them several messages. I compared delivery costs, proposed switching from long text messages to KakaoTalk Alimtalk, and implemented the change. **The cost per message fell by 75%.**
+
+## AI developer tools and automated checks
+
+I use personal projects to test how well coding agents navigate and modify code with different tools.
+
+- [ts-graph-tools](https://github.com/KimHG1995/ts-graph-tools) connects the existing `@ttsc/graph` TypeScript analysis tool to Codex and Claude Code. Agents can inspect callers and types without adding a dependency to the target project.
+- With [agent-bench](https://github.com/KimHG1995/agent-bench), I compared how Codex explored files with and without access to a code graph. Across [18 runs on three LogLens tasks](https://github.com/KimHG1995/agent-bench/blob/main/docs/005-codex-adapter/live-benchmark.md), adding the graph reduced tool calls by 25%, increased token usage by 23.9%, and increased runtime by 24.7%.
+- [codex-quality-setup](https://github.com/KimHG1995/codex-quality-setup) configures Codex to run type checks, linting, and tests relevant to the files it changed. It helps distinguish new issues from existing ones.
+
+I want to share the tools I build and the lessons I learn from running services in production. My goal is for everyone on the team to be able to verify and deploy changes using the same process.
+
+## Backend side projects
+
+| Project | What it does |
 | --- | --- |
-| [ts-graph-tools](https://github.com/KimHG1995/ts-graph-tools) | External host and MCP registration setup for using the existing `@ttsc/graph` tool with Codex/Claude without installing it into the target repository |
-| [agent-bench](https://github.com/KimHG1995/agent-bench) | Evaluates whether connecting `@ttsc/graph` to a coding agent actually helps versus file-only exploration. In one measured run, tool calls dropped while tokens and latency increased, exposing where the integration still needs work. |
-| [codex-quality-setup](https://github.com/KimHG1995/codex-quality-setup) | Runs change-scoped type checks, linting, and tests to verify Codex changes against explicit completion criteria |
-| [PaperTrail](https://github.com/KimHG1995/papertrail) | Document generation platform with asynchronous rendering, versioning, idempotency, and audit trails |
-| [LogLens](https://github.com/KimHG1995/loglens) | ClickHouse Materialized View-based backend for API traffic, latency, and error analytics |
-| [NetBox Cloud Inventory](https://github.com/KimHG1995/netbox-cloud-inventory) | Infrastructure inventory PoC that normalizes AWS and NAVER Cloud assets into a common model |
-| [Work History](https://github.com/KimHG1995/work-history) | Engineering records covering problems, responsibilities, implementation decisions, and outcomes |
+| [PaperTrail](https://github.com/KimHG1995/papertrail) | Generates PDFs asynchronously. It records the template version and hashes of the input data and output PDF for verification. |
+| [LogLens](https://github.com/KimHG1995/loglens) | Aggregates API logs as they arrive in ClickHouse to report traffic over time, latency by endpoint, and errors. |
+| [NetBox Cloud Inventory](https://github.com/KimHG1995/netbox-cloud-inventory) | Converts AWS and NAVER Cloud Platform inventory into a common format and applies approved changes to NetBox. |
 
-## AI Developer Tooling
+## Tech stack
 
-I am working on the integration and evaluation layer around existing AI developer tools.
-
-```text
-Explore repository
-  ↓
-Connect MCP / code-graph tools
-  ↓
-Coding Agent implements a change
-  ↓
-Typecheck / Lint / Test verifies it
-  ↓
-Agent Eval measures whether the tooling helped
-```
-
-Current work includes:
-
-- MCP hosting and integration around `@ttsc/graph`
-- repository context for coding agents
-- change-scoped automated verification
-- agent evaluation and repeated experiments
-- tool-call, token, and latency measurement
-
-I am interested in making AI development workflows measurable: how existing tools are integrated, where they help, and where they add cost.
-
-## Backend
-
-**Language / Runtime**
-
-`TypeScript` `JavaScript` `Node.js`
-
-**Backend**
-
-`NestJS` `Express`
-
-**Database / Data**
-
-`MySQL` `PostgreSQL` `Redis` `DynamoDB` `ClickHouse`
-
-**Cloud / Infrastructure**
-
-`AWS` `NAVER Cloud Platform` `Docker` `Nginx`
-
-**Engineering**
-
-`REST API` `Async Processing` `Observability` `Automation` `MCP`
-
-## Experience
-
-I currently work on backend development and operations for a public-sector education platform serving more than 1.5 million active users.
-
-Previously, I worked on EdTech and B2B/B2C platforms across backend services, admin systems, settlement, data automation, deployment, and operational improvements. I also worked on a platform during its Series A to B growth stage, serving around 300K MAU in normal periods and up to 1M MAU at peak.
-
-**[View Engineering Work History](https://kimhg1995.github.io/work-history/)**
-
----
-
-I focus on backend systems that are reliable to operate and on tools that reduce repetitive engineering work.
+| Area | Technologies |
+| --- | --- |
+| Languages and runtime | TypeScript, JavaScript, Node.js |
+| Backend | NestJS, Express, REST APIs, asynchronous processing |
+| Databases and caching | MySQL, PostgreSQL, Redis, DynamoDB, ClickHouse |
+| Cloud and infrastructure | AWS, NAVER Cloud Platform, Docker, Nginx |
+| Development and operations | GitHub Actions, monitoring, test automation, MCP |
