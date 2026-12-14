@@ -1,80 +1,41 @@
 # 김형균
 
-**Backend Engineer / AI Developer Tooling / Automation**
+[English](README.en.md) | [경력기술서](https://kimhg1995.github.io/work-history/) | [자기소개](https://work-history-4gn.pages.dev/profile) | [프로젝트 기록](https://github.com/KimHG1995/work-history)
 
-[English](README.en.md)
+TypeScript와 NestJS를 주로 사용하는 백엔드 개발자입니다. 구인구직 플랫폼과 교육 서비스를 거쳐 현재는 공공기관을 위한 교육 플랫폼을 개발하고 운영합니다.
 
-TypeScript와 NestJS를 중심으로 백엔드 시스템을 개발하고 있습니다.  
-현재 AI 쪽에서는 RAG나 모델 학습보다 **Coding Agent를 실제 개발 흐름에 연결하고, 그 효과를 측정하는 도구**에 관심을 두고 있습니다.
+기능을 설계할 때는 사용자가 겪는 불편과 배포 후 운영자가 반복하게 될 일을 함께 살펴봅니다. 기술을 선택할 때는 서비스 규모와 운영 비용, 팀이 장기적으로 관리할 수 있는 범위를 고려합니다.
 
-## 주요 프로젝트
+## 서비스 개발과 운영
 
-| 프로젝트 | 무엇을 해결하는지 |
+구인구직 플랫폼에서 사내 관리자 시스템을 개발하고 인터널팀을 이끌었습니다. 당시 월간 활성 사용자(MAU)는 평소 약 30만 명, 최대 100만 명이었습니다. 운영팀과 함께 반복적인 데이터 수정 요청을 살펴보고, 운영 담당자가 정산 내역과 사용자 정보를 직접 관리할 수 있도록 했습니다.
+
+현재 담당하는 공공 교육 플랫폼은 휴면 계정을 제외한 사용자가 150만 명 이상입니다. 예약 취소와 재신청으로 같은 사람에게 안내 문자가 여러 번 발송되는 경우가 있었습니다. 장문 문자와 알림톡의 비용을 비교해 알림톡 전환을 제안했습니다. 발송 코드를 직접 수정해 **건당 발송 비용을 75% 낮췄습니다**.
+
+## AI 개발 도구와 검증 자동화
+
+개인 프로젝트에서는 AI가 코드를 찾고 수정할 때 어떤 도구가 도움이 되는지 실험합니다.
+
+- [ts-graph-tools](https://github.com/KimHG1995/ts-graph-tools)로 TypeScript 분석 도구인 `@ttsc/graph`를 Codex와 Claude Code에 연결했습니다. 분석 대상 프로젝트에 별도 패키지를 설치하지 않고도 함수 호출 관계와 타입을 조회할 수 있습니다.
+- [agent-bench](https://github.com/KimHG1995/agent-bench)로 Codex가 파일만 탐색할 때와 코드 그래프를 함께 사용할 때의 결과를 비교했습니다. LogLens의 세 가지 과제를 [총 18회 실행한 실험](https://github.com/KimHG1995/agent-bench/blob/main/docs/005-codex-adapter/live-benchmark.md)에서 코드 그래프를 사용했을 때 도구 호출 수는 25% 줄었습니다. 같은 실험에서 토큰 사용량은 23.9%, 실행 시간은 24.7% 늘었습니다.
+- [codex-quality-setup](https://github.com/KimHG1995/codex-quality-setup)은 Codex가 변경한 파일에 맞춰 타입 검사, 린트, 테스트를 실행하고 기존 문제와 새로 발생한 문제를 구분하도록 만든 설정입니다.
+
+운영 중에 겪은 문제와 해결 방법, 개인 프로젝트에서 만든 도구를 동료들과 공유하고 싶습니다. 팀원 누구나 같은 절차로 변경 사항을 검증하고 배포할 수 있는 환경을 함께 만드는 것이 목표입니다.
+
+## 백엔드 사이드 프로젝트
+
+| 프로젝트 | 주요 기능 |
 | --- | --- |
-| [ts-graph-tools](https://github.com/KimHG1995/ts-graph-tools) | 기존 `@ttsc/graph`를 target repository에 의존성으로 설치하지 않고 Codex/Claude에서 사용할 수 있도록 구성한 외부 host 및 MCP 등록 환경 |
-| [agent-bench](https://github.com/KimHG1995/agent-bench) | `@ttsc/graph`를 Coding Agent에 연결했을 때 file-only 탐색보다 실제로 도움이 되는지 반복 비교하는 Eval 도구. 실측에서 도구 호출은 줄었지만 토큰과 실행 시간은 증가해 개선 지점을 확인했습니다. |
-| [codex-quality-setup](https://github.com/KimHG1995/codex-quality-setup) | 코드 변경 범위에 맞는 typecheck, lint, test를 선택하고 완료 조건까지 검증하는 Codex 품질 자동화 |
-| [PaperTrail](https://github.com/KimHG1995/papertrail) | 비동기 렌더링, 버전 관리, 멱등성, Audit Trail을 포함한 전자문서 생성 플랫폼 |
-| [LogLens](https://github.com/KimHG1995/loglens) | ClickHouse Materialized View 기반 API 트래픽, 응답시간, 에러 분석 백엔드 |
-| [NetBox Cloud Inventory](https://github.com/KimHG1995/netbox-cloud-inventory) | AWS와 NAVER Cloud 자산을 공통 모델로 정규화하고 관계를 탐색하는 인프라 관리 PoC |
-| [Work History](https://github.com/KimHG1995/work-history) | 실제 업무와 사이드 프로젝트의 문제, 역할, 구현, 결과를 정리한 개발 기록 |
+| [PaperTrail](https://github.com/KimHG1995/papertrail) | PDF를 비동기로 생성합니다. 템플릿 버전을 기록하고 입력값과 결과 파일의 해시로 문서를 검증합니다. |
+| [LogLens](https://github.com/KimHG1995/loglens) | API 로그를 ClickHouse에 저장하면서 시간대별 요청 수, API별 응답 시간과 오류 건수를 집계합니다. |
+| [NetBox Cloud Inventory](https://github.com/KimHG1995/netbox-cloud-inventory) | AWS와 NAVER Cloud Platform의 자산 정보를 같은 형식으로 변환하고, 사용자가 승인한 변경 사항만 NetBox에 반영합니다. |
 
-## AI Developer Tooling
+## 기술 스택
 
-현재는 이미 존재하는 AI/개발 도구를 실제 개발 환경에 연결하고, 그 효과를 검증하는 흐름을 만들고 있습니다.
-
-```text
-코드베이스 탐색
-  ↓
-MCP / Code Graph 도구 연동
-  ↓
-Coding Agent가 구현
-  ↓
-Typecheck / Lint / Test로 검증
-  ↓
-Agent Eval로 실제 효과 측정
-```
-
-직접 작업하고 있는 영역:
-
-- `@ttsc/graph` 기반 MCP 호스팅/연동
-- Coding Agent용 repository context 구성
-- 변경 범위 기반 자동 검증
-- Agent Eval과 반복 실험
-- Tool Call / Token / Latency 측정
-
-LLM API 자체를 만드는 것보다 **기존 AI 도구를 개발 워크플로에 안전하게 연결하고, 실제로 효율이 좋아졌는지 확인하는 과정**에 관심이 있습니다.
-
-## Backend
-
-**Language / Runtime**
-
-`TypeScript` `JavaScript` `Node.js`
-
-**Backend**
-
-`NestJS` `Express`
-
-**Database / Data**
-
-`MySQL` `PostgreSQL` `Redis` `DynamoDB` `ClickHouse`
-
-**Cloud / Infrastructure**
-
-`AWS` `NAVER Cloud Platform` `Docker` `Nginx`
-
-**Engineering**
-
-`REST API` `Async Processing` `Observability` `Automation` `MCP`
-
-## 경험
-
-현재 공공기관 대상 교육 플랫폼의 백엔드 개발과 운영을 담당하고 있으며, 활성 사용자 150만 명 이상 규모의 서비스를 다루고 있습니다.
-
-이전에는 에듀테크와 B2B/B2C 플랫폼에서 백엔드 개발, 관리자 시스템, 정산, 데이터 자동화, 배포와 운영 개선을 경험했습니다. 시리즈 A부터 B 투자 단계의 서비스에서 평시 약 30만 MAU, 최대 100만 MAU 규모의 운영 경험이 있습니다.
-
-**[개발 경력과 프로젝트 기록 보기](https://kimhg1995.github.io/work-history/)**
-
----
-
-백엔드 시스템을 안정적으로 운영하고, 반복되는 개발과 운영 작업을 코드와 도구로 줄이는 방법을 고민합니다.
+| 구분 | 사용 기술 |
+| --- | --- |
+| 언어와 실행 환경 | TypeScript, JavaScript, Node.js |
+| 백엔드 | NestJS, Express, REST API, 비동기 처리 |
+| 데이터베이스와 캐시 | MySQL, PostgreSQL, Redis, DynamoDB, ClickHouse |
+| 클라우드와 인프라 | AWS, NAVER Cloud Platform, Docker, Nginx |
+| 개발과 운영 | GitHub Actions, 모니터링, 테스트 자동화, MCP |
